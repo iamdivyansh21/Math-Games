@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Math Games for Kids! 🎮</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Comic+Neue:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title">🌟 Math Adventure Land 🌟</h1>
+            <p class="subtitle">Learn math while having fun!</p>
+        </header>
+
+        <div class="game-menu" id="gameMenu">
+            <h2>Choose Your Adventure!</h2>
+            <div class="game-buttons">
+                <button class="game-btn addition-btn" onclick="startGame('addition')">
+                    <span class="emoji">➕</span>
+                    <span>Addition</span>
+                    <span class="difficulty">Numbers 1-10</span>
+                </button>
+                <button class="game-btn subtraction-btn" onclick="startGame('subtraction')">
+                    <span class="emoji">➖</span>
+                    <span>Subtraction</span>
+                    <span class="difficulty">Numbers 1-10</span>
+                </button>
+                <button class="game-btn multiplication-btn" onclick="startGame('multiplication')">
+                    <span class="emoji">✖️</span>
+                    <span>Multiplication</span>
+                    <span class="difficulty">Tables 1-5</span>
+                </button>
+            </div>
+            
+            <div class="difficulty-selector">
+                <h3>Difficulty Level:</h3>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn active" data-level="easy">🐣 Easy</button>
+                    <button class="difficulty-btn" data-level="medium">🦄 Medium</button>
+                    <button class="difficulty-btn" data-level="hard">🚀 Hard</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-area" id="gameArea" style="display: none;">
+            <div class="game-header">
+                <button class="back-btn" onclick="backToMenu()">← Back to Menu</button>
+                <div class="score-display">
+                    <span class="score">Score: <span id="score">0</span></span>
+                    <span class="streak">Streak: <span id="streak">0</span></span>
+                </div>
+            </div>
+
+            <div class="problem-container">
+                <div class="story-problem" id="storyProblem" style="display: none;">
+                    <div class="story-character" id="storyCharacter">🦸‍♂️</div>
+                    <div class="story-text" id="storyText">
+                        Captain Math needs your help! He found 5 magic crystals and discovered 3 more. How many crystals does he have now?
+                    </div>
+                    <div class="story-visual" id="storyVisual">
+                        <div class="visual-items" id="visualItems"></div>
+                    </div>
+                </div>
+                
+                <div class="problem" id="problem">
+                    <span id="num1">5</span>
+                    <span id="operator">+</span>
+                    <span id="num2">3</span>
+                    <span>=</span>
+                    <span class="answer-placeholder">?</span>
+                </div>
+                
+                <div class="game-controls">
+                    <div class="problem-mode-toggle">
+                        <button class="mode-btn active" id="normalModeBtn" onclick="toggleProblemMode('normal')">
+                            🔢 Numbers
+                        </button>
+                        <button class="mode-btn" id="storyModeBtn" onclick="toggleProblemMode('story')">
+                            📚 Story Mode
+                        </button>
+                    </div>
+                    
+                    <div class="language-toggle">
+                        <button class="lang-btn active" id="englishBtn" onclick="toggleLanguage('english')">
+                            🇺🇸 English
+                        </button>
+                        <button class="lang-btn" id="hindiBtn" onclick="toggleLanguage('hindi')">
+                            🇮🇳 हिंदी
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="answer-section">
+                <input type="number" id="answerInput" placeholder="Your answer..." autocomplete="off">
+                <button class="submit-btn" onclick="checkAnswer()">Check Answer! ✓</button>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+                <span class="progress-text">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></span>
+            </div>
+        </div>
+
+        <div class="results-screen" id="resultsScreen" style="display: none;">
+            <h2>🎉 Great Job! 🎉</h2>
+            <div class="final-score">
+                <p>Final Score: <span id="finalScore">0</span></p>
+                <p>Questions Correct: <span id="correctAnswers">0</span> out of <span id="totalAnswered">10</span></p>
+                <p class="percentage">That's <span id="percentage">0</span>% correct!</p>
+            </div>
+            <div class="celebration" id="celebration"></div>
+            <div class="results-buttons">
+                <button class="play-again-btn" onclick="playAgain()">Play Again! 🎮</button>
+                <button class="menu-btn" onclick="backToMenu()">Choose New Game 🏠</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-particles">
+        <div class="particle">⭐</div>
+        <div class="particle">🌟</div>
+        <div class="particle">✨</div>
+        <div class="particle">🎈</div>
+        <div class="particle">🎯</div>
+        <div class="particle">🏆</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
